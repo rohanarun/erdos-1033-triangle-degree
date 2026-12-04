@@ -1,4 +1,4 @@
-# Submission Drafts (Erdős Problem #1033 — v1.0.0)
+# Submission Drafts (Erdős Problem #1033 — v1.1.0)
 
 ---
 
@@ -13,7 +13,7 @@
 >
 > The proof combines an elementary sparse-triangle stability argument ($\ge 1.47\,n$ via Moon–Moser/Goodman + Markov + Mantel) with a 69-term exact rational 6-vertex Flag-Algebra SOS certificate (`cert_1033_6v.json`) checked in pure `fractions.Fraction` arithmetic (0 floats) across all 156 unlabeled 6-vertex simple graphs.
 >
-> - Preprint (`paper.pdf`), exact rational certificate (`cert_1033_6v.json`), and two independent zero-float Python verifiers: https://github.com/rohanarun/erdos-1033-triangle-degree
+> - Preprint (`paper.pdf`), zero-`sorry` Lean 4 formalization (`lean1033/Erdos1033.lean` — 8 theorems including zero-axiom kernel `decide` for the 5-vertex `143/100` certificate), exact rational 6-vertex `1447/1000` certificate (`cert_1033_6v.json`), and two independent zero-float Python verifiers: https://github.com/rohanarun/erdos-1033-triangle-degree
 
 ---
 

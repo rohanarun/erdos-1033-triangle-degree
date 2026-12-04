@@ -6,7 +6,7 @@ authors:
   - family-names: Arun
     given-names: Rohan
 date-released: "2026-12-04"
-version: "1.0.0"
+version: "1.1.0"
 keywords:
   - Erdős Problem #1033
   - triangle degree sum

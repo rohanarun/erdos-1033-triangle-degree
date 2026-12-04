@@ -150,9 +150,12 @@ Since $|T(G)| > \epsilon n^3$ (so $|T(G)| / \binom{n}{3} > 6\epsilon$), dividing
 \]
 Combining this with Lemma~\ref{lem:sparse} ($1.47\,n > 1.447\,n$) completes the proof of Theorem~\ref{thm:main}. \qed
 
-\section{Independent Exact-Rational Verification}
+\section{Formal and Independent Exact-Rational Verification}
 
-Two independent Python verifiers (\texttt{verify\_1033\_6v.py} and \texttt{indep\_verify\_1033\_6v.py}) check \texttt{cert\_1033\_6v.json} using \textbf{zero floating-point operations} (pure \texttt{fractions.Fraction} arithmetic):
+\noindent\textbf{Lean~4 Formalization:} The standalone Lean~4.37 file \texttt{lean1033/Erdos1033.lean} ($262$ lines, pure Lean stdlib, zero external dependencies, zero \texttt{sorry}, zero custom axioms) formally certifies $8$ theorems: all $6$ Case~1 / Case~2 analytic reduction steps (\texttt{moon\_moser\_variance\_bound}, \texttt{markov\_outlier\_bound}, \texttt{subcase1a\_mantel\_edges}, \texttt{max\_degree\_neighborhood\_edges}, \texttt{subcase1b\_edge\_surplus}, and \texttt{case2\_avg\_triangle\_reduction}, depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}), together with two \textbf{zero-axiom} pure kernel \texttt{decide} theorems (\texttt{cert\_weights\_nonneg} and \texttt{cert\_5v\_all\_34\_graphs\_nonneg}) certifying the $5$-vertex $\frac{143}{100}$ SOS certificate across all $34$ unlabeled $5$-vertex graphs.
+
+\medskip
+\noindent\textbf{Exact-Rational $6$-Vertex Verifiers:} Two independent Python verifiers (\texttt{verify\_1033\_6v.py} and \texttt{indep\_verify\_1033\_6v.py}) check \texttt{cert\_1033\_6v.json} ($\frac{1447}{1000}$) using \textbf{zero floating-point operations} (pure \texttt{fractions.Fraction} arithmetic):
 \begin{itemize}
   \item \texttt{verify\_1033\_6v.py} (zero external dependencies) generates all $156$ unlabeled $6$-vertex graphs from scratch and verifies non-negativity of $\lambda_0$, $\mu_0, \dots, \mu_{10}$, all $69$ SOS weights $w_r > 0$, and~\eqref{eq:sos} on all $156 / 156$ graphs with \textbf{0 violations} (\texttt{min\_slack = 0}).
   \item \texttt{indep\_verify\_1033\_6v.py} independently loads all $156$ $6$-vertex graphs from \texttt{networkx.graph\_atlas\_g()}, randomly relabels every graph to test permutation invariance, and independently confirms \textbf{0 violations}, with exact equality on precisely $K_{0,6}, K_{1,5}, K_{2,4}, K_{3,3}$ and strictly positive slack on all other $152$ graphs.

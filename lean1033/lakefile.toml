@@ -1,0 +1,7 @@
+name = "erdos1033"
+version = "0.1.0"
+defaultTargets = ["Erdos1033"]
+
+[[lean_lib]]
+name = "Erdos1033"
+roots = ["Erdos1033"]
