@@ -1,0 +1,21 @@
+{
+  "title": "Certified Lower Bound h(n) >= (1447/1000 - o(1))n for Erdős Problem #1033 via Exact Rational 6-Vertex Flag-Algebra Sum-of-Squares",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "description": "We prove an unconditional, regularity-free lower bound h(n) >= (1447/1000 - o(1))n = (1.447 - o(1))n for Erdős Problem #1033 (Bollobás-Erdős triangle degree-sum problem), improving Fan's (1988) 21/16 = 1.3125 bound by +0.1345 and closing 88.8% of the gap to the June/July 2026 butterfly blow-up upper bound 1.463877226. The proof combines an elementary sparse-triangle stability argument (>= 1.47n) with a 69-term exact rational 6-vertex Flag-Algebra SOS certificate verified with zero floating-point operations across all 156 unlabeled 6-vertex simple graphs.",
+  "creators": [
+    {
+      "name": "Arun, Rohan"
+    }
+  ],
+  "keywords": [
+    "Erdős Problem #1033",
+    "triangle degree sum",
+    "flag algebras",
+    "sum of squares",
+    "extremal graph theory"
+  ],
+  "license": "CC-BY-4.0",
+  "access_right": "open"
+}

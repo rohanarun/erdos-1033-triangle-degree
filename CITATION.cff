@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Certified Lower Bound h(n) >= (1447/1000 - o(1))n for Erdős Problem #1033 via Exact Rational 6-Vertex Flag-Algebra Sum-of-Squares"
+message: "If you use this work, please cite it using the metadata below."
+type: article
+authors:
+  - family-names: Arun
+    given-names: Rohan
+date-released: "2026-12-04"
+version: "1.0.0"
+keywords:
+  - Erdős Problem #1033
+  - triangle degree sum
+  - flag algebras
+  - sum of squares
+  - extremal graph theory
+license: CC-BY-4.0

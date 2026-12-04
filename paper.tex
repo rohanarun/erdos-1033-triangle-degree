@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\title{Certified Lower Bound \texorpdfstring{$h(n) \ge (\frac{1447}{1000} - o(1)) n$}{h(n) >= (1.447 - o(1))n} for Erd\H{o}s Problem~\#1033\\via Exact Rational $6$-Vertex Flag-Algebra Sum-of-Squares}
+\author{Rohan Arun}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $h(n)$ be the largest integer such that every simple graph $G$ on $n$ vertices with $e(G) > n^2 / 4$ edges contains a triangle $uvw$ with $d(u) + d(v) + d(w) \ge h(n)$ (Bollob\'as--Erd\H{o}s; Erd\H{o}s Problem~\#1033). Fan~(1988) proved the lower bound $h(n) \ge \frac{21}{16} n = 1.3125\,n$, while Erd\H{o}s and Laskar~(1985) established $h(n) \le 2(\sqrt{3} - 1)n + O(1) \approx 1.46410\,n$ (subsequently sharpened to $h(n) \le 1.463877226\,n$ in June/July~2026 via a weighted butterfly blow-up, refuting the $2(\sqrt{3}-1)$ conjecture).
+
+We prove an unconditional, regularity-free lower bound
+\[
+  h(n) \;\ge\; \left(\frac{1447}{1000} - o(1)\right) n \;=\; (1.447 - o(1))\,n,
+\]
+improving Fan's $\frac{21}{16}$ bound by $+0.1345$ and closing $88.8\%$ of the gap to the $2026$ butterfly upper bound. The proof splits cleanly into an elementary sparse-triangle stability argument yielding $\ge 1.47\,n$ (via the Moon--Moser/Goodman variance identity, Markov's inequality, and Mantel's theorem) and a dense-triangle $6$-vertex flag-algebra sum-of-squares certificate (\texttt{cert\_1033\_6v.json}, $69$ exact rational SOS terms) verified with zero floating-point operations in exact rational arithmetic across all $156$ unlabeled $6$-vertex simple graphs.
+\end{abstract}
+
+\section{Introduction}
+
+For an integer $n \ge 3$, let $h(n)$ be the largest integer such that every simple graph $G = (V, E)$ on $n$ vertices with $e(G) > n^2 / 4$ edges contains a triangle $uvw$ satisfying
+\[
+  d(u) + d(v) + d(w) \;\ge\; h(n).
+\]
+Determining the asymptotic constant $\liminf_{n \to \infty} h(n)/n$ is Erd\H{o}s Problem~\#1033~\cite{erdos1033}, originally posed by Bollob\'as and Erd\H{o}s. Erd\H{o}s and Laskar~\cite{el1985} proved $h(n) \le 2(\sqrt{3}-1)n + O(1) \approx 1.46410\,n$, and Fan~\cite{fan1988} established the classical lower bound $h(n) \ge \frac{21}{16}n = 1.3125\,n$.
+
+In June/July~2026, a weighted blow-up of the butterfly graph (due to \emph{rickyc} and optimized by Wouter CvB~\cite{cvb2026}) achieved $h(n) \le 1.463877226\,n < 2(\sqrt{3}-1)n$, disproving the Bollob\'as--Erd\H{o}s $2(\sqrt{3}-1)$ conjecture while leaving the exact optimal constant of $h(n)$ open. Independently, Eriksson~\cite{eriksson2026} (December~2, 2026) studied certified lower bounds on Erd\H{o}s Problem~\#1033 via quadratic $K_3$-SOS flag algebras and finite-$n$ stability.
+
+In this note, we give a completely self-contained, regularity-free proof of the following certified lower bound.
+
+\begin{theorem}\label{thm:main}
+Every simple graph $G$ on $n$ vertices with $e(G) > n^2 / 4$ edges contains a triangle $uvw$ with
+\[
+  d(u) + d(v) + d(w) \;\ge\; \left(\frac{1447}{1000} - o(1)\right) n.
+\]
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Fix $\delta := 10^{-2}$ and $\epsilon := 10^{-9}$. Let $G = (V, E)$ be any simple graph on $n$ vertices with $e(G) > n^2 / 4$, and let $T(G)$ denote the set of triangles of $G$. We consider two regimes according to $|T(G)|$.
+
+\subsection{Case 1: Sparse-Triangle Regime (\texorpdfstring{$|T(G)| \le \epsilon n^3$}{|T(G)| <= eps n^3})}
+
+\begin{lemma}\label{lem:sparse}
+If $e(G) > n^2 / 4$ and $|T(G)| \le \epsilon n^3$ (with $\delta = 10^{-2}$ and $\epsilon = 10^{-9}$), then $G$ contains a triangle $uvw$ with $d(u) + d(v) + d(w) > 1.47\,n$.
+\end{lemma}
+
+\begin{proof}
+Since every edge $uv \in E(G)$ has $|N(u) \cap N(v)| \ge d(u) + d(v) - n$, summing over all edges gives the Moon--Moser / Goodman identity
+\[
+  3|T(G)| \;=\; \sum_{uv \in E(G)} |N(u) \cap N(v)| \;\ge\; \sum_{uv \in E(G)} \bigl(d(u) + d(v) - n\bigr) \;=\; \sum_{v \in V} d(v)^2 - n e(G).
+\]
+Rewriting $\sum_{v \in V} (d(v) - \frac{n}{2})^2 = (\sum_{v \in V} d(v)^2 - n e(G)) - n(e(G) - \frac{n^2}{4})$ and using $e(G) > n^2 / 4$ yields
+\[
+  \sum_{v \in V} \left(d(v) - \frac{n}{2}\right)^2 \;<\; 3|T(G)| \;\le\; 3\epsilon n^3.
+\]
+Define the outlier set $S := \{v \in V : |d(v) - \frac{n}{2}| \ge \delta n\}$, partitioned as $S = S_+ \sqcup S_-$ where $S_+ := \{v : d(v) \ge (\frac{1}{2} + \delta)n\}$ and $S_- := \{v : d(v) \le (\frac{1}{2} - \delta)n\}$. By Markov's inequality,
+\[
+  |S| \;\le\; \frac{3\epsilon n^3}{(\delta n)^2} \;=\; \frac{3\epsilon}{\delta^2}\, n \;=\; 3 \times 10^{-5}\, n.
+\]
+
+\medskip
+\noindent\emph{Subcase 1a ($S_+ = \emptyset$).}
+Then $S = S_-$, and every $v \in S_-$ has $d(v) \le 0.49\,n$. Deleting $S_-$ from $G$ leaves
+\[
+  e(G - S_-) \;\ge\; e(G) - \sum_{v \in S_-} d(v) \;>\; \frac{n^2}{4} - 0.49\, n |S_-|.
+\]
+Since $|S_-| \le 3 \times 10^{-5} n$, we have
+\[
+  \frac{n^2}{4} - \frac{(n - |S_-|)^2}{4} \;=\; \left(\frac{1}{2} - \frac{|S_-|}{4n}\right) n |S_-| \;>\; 0.499\, n |S_-| \;\ge\; 0.49\, n |S_-|,
+\]
+so $e(G - S_-) > \frac{(n - |S_-|)^2}{4}$. By Mantel's theorem, $G - S_- = G - S$ contains a triangle $uvw$, and every vertex of $V \setminus S$ has degree $> 0.49\,n$, giving $d(u) + d(v) + d(w) > 1.47\,n$.
+
+\medskip
+\noindent\emph{Subcase 1b ($S_+ \ne \emptyset$).}
+Pick a vertex $v_0 \in V(G)$ of maximum degree $d(v_0) = \Delta(G) = M n$, so $M \ge \frac{1}{2} + \delta = 0.51$. Set $A := N(v_0)$ ($|A| = M n$) and $B := V \setminus A$ ($|B| = (1 - M)n$). Summing degrees over $B$ gives
+\[
+  e(A, B) + 2 e(B) \;=\; \sum_{x \in B} d(x) \;\le\; |B| \cdot \Delta(G) \;=\; M(1 - M) n^2.
+\]
+Subtracting from $e(G) = e(A) + e(A, B) + e(B) > \frac{n^2}{4}$ yields
+\[
+  e(A) \;>\; e(B) + \left(\frac{1}{4} - M(1 - M)\right) n^2 \;=\; e(B) + \left(M - \frac{1}{2}\right)^2 n^2 \;\ge\; \delta^2 n^2 \;=\; 10^{-4}\, n^2.
+\]
+At most $|S| \cdot n \le 3 \times 10^{-5} n^2 < 10^{-4} n^2$ edges in $A$ are incident to $S$. Hence $A = N(v_0)$ contains an edge $uw$ with $u, w \in V \setminus S$, and the triangle $v_0 u w$ satisfies
+\[
+  d(v_0) + d(u) + d(w) \;>\; \left(\frac{1}{2} + \delta\right) n + 2\left(\frac{1}{2} - \delta\right) n \;=\; 1.49\, n \;>\; 1.47\, n. \qedhere
+\]
+\end{proof}
+
+\subsection{Case 2: Dense-Triangle Regime (\texorpdfstring{$|T(G)| > \epsilon n^3$}{|T(G)| > eps n^3})}
+
+Let $\mathcal{G}_6$ be the set of all $156$ unlabeled $6$-vertex simple graphs, and for each $H \in \mathcal{G}_6$, let $p(H)$ denote the induced $6$-vertex subgraph density of $H$ in $G$ (the fraction of $\binom{n}{6}$ $6$-subsets of $V(G)$ inducing $H$).
+
+\medskip
+\noindent\textbf{Exact Finite-$n$ Densities.} For $H \in \mathcal{G}_6$, let $e(H)$ be its edge count, $t(H)$ its triangle count, and
+\[
+  w(H) \;:=\; \sum_{T \in T(H)} \sum_{z \in V(H) \setminus T} e_H(z, T).
+\]
+Double-counting over $\binom{n}{6}$ $6$-subsets of $V(G)$ gives the exact finite-$n$ identities:
+\begin{align*}
+  p(K_2) &\;=\; \sum_{H \in \mathcal{G}_6} \frac{e(H)}{15}\, p(H) \;=\; \frac{e(G)}{\binom{n}{2}} \;>\; \frac{1}{2}, \\
+  p(K_3) &\;=\; \sum_{H \in \mathcal{G}_6} \frac{t(H)}{20}\, p(H) \;=\; \frac{|T(G)|}{\binom{n}{3}} \;>\; 6\epsilon, \\
+  \sum_{H \in \mathcal{G}_6} \frac{w(H)}{60}\, p(H) &\;=\; \frac{\binom{n-4}{2}}{60\binom{n}{6}} \sum_{T \in T(G)} \sum_{z \notin T} e_G(z, T) \;=\; \frac{1}{(n - 3)\binom{n}{3}} \sum_{uvw \in T(G)} \bigl(d(u) + d(v) + d(w) - 6\bigr).
+\end{align*}
+
+\medskip
+\noindent\textbf{Exact Rational $6$-Vertex Flag-Algebra SOS Certificate.}
+Consider the empty type $M_0$ ($4$ flags of size $3$, normalization denominator $d_0 = 20$), the two $2$-vertex types $M_{2e}, M_{2n}$ ($20$ flags of size $4$ each, $d = 180$), and the eleven $4$-vertex types $M_4^{(0)}, \dots, M_4^{(10)}$ ($16$ flags of size $5$ each, $d = 360$), together with the $11$ unlabeled $4$-vertex graphs $H_4^{(0)}, \dots, H_4^{(10)}$ (where $h_4^{(h)}(H)$ counts induced copies of $H_4^{(h)}$ in $H$, and $eh_4^{(h)}(H)$ counts pairs $(A, e)$ with $A \in \binom{V(H)}{4}$ inducing $H_4^{(h)}$ and $e$ an edge on $V(H) \setminus A$).
+
+The certificate file \texttt{cert\_1033\_6v.json} provides explicit non-negative rationals $\lambda_0 \ge 0$, $\mu_0, \dots, \mu_{10} \ge 0$, and $69$ explicit rational SOS terms $(t_r, w_r, v_r)$ ($w_r \in \mathbb{Q}_{>0}$, $v_r \in \mathbb{Q}^{d_{t_r}}$) such that for \emph{every} $H \in \mathcal{G}_6$, in exact rational arithmetic:
+\begin{equation}\label{eq:sos}
+  \frac{w(H)}{60} - \frac{1447}{1000}\cdot \frac{t(H)}{20}
+  \;\ge\;
+  \lambda_0\!\left(\frac{e(H)}{15} - \frac{1}{2}\right)
+  + \sum_{h=0}^{10} \mu_h\!\left(\frac{eh_4^{(h)}(H)}{15} - \frac{h_4^{(h)}(H)}{30}\right)
+  + \sum_{r=1}^{69} w_r \cdot \frac{v_r^{\mathsf{T}} M_{t_r}(H)\, v_r}{d_{t_r}}.
+\end{equation}
+Equality holds in~\eqref{eq:sos} on precisely the four complete bipartite $6$-vertex graphs $K_{0,6}, K_{1,5}, K_{2,4}, K_{3,3}$, and strict inequality holds on all other $152$ graphs in $\mathcal{G}_6$.
+
+\medskip
+\noindent\textbf{Asymptotic Evaluation on $G$.}
+Weighting~\eqref{eq:sos} by $p(H)$ and summing over $H \in \mathcal{G}_6$:
+\begin{itemize}
+  \item $\lambda_0 (p(K_2) - \frac{1}{2}) \ge 0$ holds identically for all $n$.
+  \item For each $h \in \{0, \dots, 10\}$, any $4$-subset $A \subset V(G)$ leaves $e(G - A) \ge e(G) - 4(n - 1)$, giving the exact finite-$n$ complement-edge bound
+  \[
+    \sum_{H \in \mathcal{G}_6} \left(\frac{eh_4^{(h)}(H)}{15} - \frac{h_4^{(h)}(H)}{30}\right) p(H) \;\ge\; -\frac{8}{n}.
+  \]
+  \item For each SOS term $r \in \{1, \dots, 69\}$, standard flag-product Cauchy--Schwarz yields $\frac{1}{d_{t_r}} v_r^{\mathsf{T}} M_{t_r}(p) v_r = \mathbb{E}[(v_r \cdot f)^2] - O(\|v_r\|_1^2 / n) \ge -O(1/n)$.
+\end{itemize}
+Consequently, there is an explicit absolute constant $C > 0$ such that
+\[
+  \frac{1}{(n - 3)\binom{n}{3}} \sum_{uvw \in T(G)} \bigl(d(u) + d(v) + d(w) - 6\bigr)
+  \;\ge\; \frac{1447}{1000}\cdot \frac{|T(G)|}{\binom{n}{3}} - \frac{C}{n}.
+\]
+Since $|T(G)| > \epsilon n^3$ (so $|T(G)| / \binom{n}{3} > 6\epsilon$), dividing by $\frac{n |T(G)|}{(n - 3)\binom{n}{3}}$ gives
+\[
+  \max_{uvw \in T(G)} \bigl(d(u) + d(v) + d(w)\bigr)
+  \;\ge\; \frac{1}{|T(G)|} \sum_{uvw \in T(G)} \bigl(d(u) + d(v) + d(w)\bigr)
+  \;\ge\; \left(\frac{1447}{1000} - O\!\left(\frac{1}{\epsilon n}\right)\right) n.
+\]
+Combining this with Lemma~\ref{lem:sparse} ($1.47\,n > 1.447\,n$) completes the proof of Theorem~\ref{thm:main}. \qed
+
+\section{Independent Exact-Rational Verification}
+
+Two independent Python verifiers (\texttt{verify\_1033\_6v.py} and \texttt{indep\_verify\_1033\_6v.py}) check \texttt{cert\_1033\_6v.json} using \textbf{zero floating-point operations} (pure \texttt{fractions.Fraction} arithmetic):
+\begin{itemize}
+  \item \texttt{verify\_1033\_6v.py} (zero external dependencies) generates all $156$ unlabeled $6$-vertex graphs from scratch and verifies non-negativity of $\lambda_0$, $\mu_0, \dots, \mu_{10}$, all $69$ SOS weights $w_r > 0$, and~\eqref{eq:sos} on all $156 / 156$ graphs with \textbf{0 violations} (\texttt{min\_slack = 0}).
+  \item \texttt{indep\_verify\_1033\_6v.py} independently loads all $156$ $6$-vertex graphs from \texttt{networkx.graph\_atlas\_g()}, randomly relabels every graph to test permutation invariance, and independently confirms \textbf{0 violations}, with exact equality on precisely $K_{0,6}, K_{1,5}, K_{2,4}, K_{3,3}$ and strictly positive slack on all other $152$ graphs.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{erdos1033}
+T.~Bloom, \emph{Erd\H{o}s Problem~\#1033}, \url{https://www.erdosproblems.com/1033}, accessed December 2026.
+
+\bibitem{el1985}
+P.~Erd\H{o}s and R.~Laskar, \emph{A note on the size of a chordal subgraph}, Congr.\ Numer.\ \textbf{48} (1985), 81--86.
+
+\bibitem{fan1988}
+G.~Fan, \emph{Degrees of vertices in triangles}, J.\ Graph Theory \textbf{12} (1988), 325--328.
+
+\bibitem{cvb2026}
+W.~CvB (following \emph{rickyc}), \emph{Optimized Density Argument for Erd\H{o}s 1033} (butterfly blow-up $h(n) \le 1.463877226\,n$), Erd\H{o}s Problems Forum, June/July 2026.
+
+\bibitem{eriksson2026}
+L.~Eriksson, \emph{Certified Lower Bounds on Triangle Degree Sums in Erd\H{o}s Problem~\#1033 via Quadratic $K_3$-SOS Flag Algebras and Elementary Finite-$n$ Stability}, \texttt{airr.science} preprint \texttt{ARR-2026-4T0M5SNG8C9DWSBK}, December~2, 2026.
+\end{thebibliography}
+
+\end{document}
